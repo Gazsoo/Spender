@@ -14,6 +14,9 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile
       - caddy_data:/data
+    networks:
+      - default
+      - proxy
     depends_on:
       - api
       - frontend
@@ -71,3 +74,7 @@ services:
 
 volumes:
   caddy_data:
+
+networks:
+  proxy:
+    external: true

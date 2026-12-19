@@ -6,3 +6,7 @@
 {$APP_DOMAIN} {
     reverse_proxy frontend:80
 }
+
+activity.csirmaz.com {
+    reverse_proxy activity:8080
+}
