@@ -94,9 +94,11 @@ jobs:
           key: ${{ secrets.SSH_KEY }} # private SSH key
           envs: API_DOMAIN,APP_DOMAIN,API_IMAGE,FRONTEND_IMAGE,SENSOR_IMAGE,DB_PASSWORD,GOOGLE_CLIENT_ID,GOOGLE_ALLOWED_EMAILS
           script: |
+            docker network inspect proxy >/dev/null 2>&1 || docker network create proxy
             cd ~/spender
             docker compose pull
             docker compose up -d
+            docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile
             docker image prune -f   # clean up old images
         env:
           API_DOMAIN: ${{ vars.API_DOMAIN }}
